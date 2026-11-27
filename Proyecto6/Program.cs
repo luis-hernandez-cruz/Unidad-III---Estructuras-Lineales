@@ -12,6 +12,7 @@ namespace Proyecto6_tareas
         {
             ListaDoble lista = new ListaDoble();
             int opcion;
+            static int IDcontador = 1;
 
             do
                 {
@@ -31,19 +32,17 @@ namespace Proyecto6_tareas
                 
                 switch (opcion)
                 {
-                    case 1: 
-                        Console.Write("ID: ");
-                        int id;
-                        while (!int.TryParse(Console.ReadLine(), out id))
-                        {
-                            Console.WriteLine("Ingrese un ID válido.");
-                        }
-                        
-                        Console.Write("Descripción: ");
+                    case 1:
+
+                        Console.Write("Descripcion de la tarea: ");
                         string descripcion = Console.ReadLine();
 
-                        lista.Insertar(new Tarea(id, descripcion));
-                        Console.WriteLine("Tarea agregada correctamente.");
+                        Tarea nueva = new Tarea(contadorId, descripcion);
+                        listaTareas.Insertar(nueva);
+
+                        Console.WriteLine($"Tarea agregada con ID #{contadorId}");
+                        contadorId++;
+                        Console.ReadKey();
                         break;
 
                     case 2: 
